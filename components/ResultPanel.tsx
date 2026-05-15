@@ -94,7 +94,7 @@ function EmptyState() {
         ⌖
       </div>
       <p className="font-mono text-[12px] text-muted leading-relaxed">
-        Paste a curl command or JSON
+        Paste a raw JSON response
         <br />
         describe what you need
         <br />
@@ -145,7 +145,7 @@ function ResultView({ result }: { result: ExploreResult }) {
       <div className="flex flex-col gap-2.5 animate-slide-up result-section">
         <SectionHeader label="Summary" />
         <p className="text-[14px] text-text font-sans leading-relaxed">
-          {result.summary}
+          {typeof result.summary === 'object' ? JSON.stringify(result.summary) : String(result.summary)}
         </p>
       </div>
 
@@ -190,7 +190,7 @@ function ResultView({ result }: { result: ExploreResult }) {
                 <CopyButton text={result.codeSnippet} label="copy code" />
               </div>
               <pre className="px-4 py-3.5 font-mono text-[12px] text-text leading-relaxed overflow-x-auto whitespace-pre">
-                {result.codeSnippet}
+                {typeof result.codeSnippet === 'object' ? JSON.stringify(result.codeSnippet, null, 2) : String(result.codeSnippet)}
               </pre>
             </div>
           </div>
@@ -217,7 +217,7 @@ function ResultView({ result }: { result: ExploreResult }) {
                 </p>
                 {field.example && (
                   <p className="font-mono text-[10px] text-muted mt-1.5 break-all border-l-2 border-border pl-2 py-0.5 bg-bg/50 rounded-r-sm">
-                    {field.example}
+                    {typeof field.example === 'object' ? JSON.stringify(field.example) : String(field.example)}
                   </p>
                 )}
               </div>

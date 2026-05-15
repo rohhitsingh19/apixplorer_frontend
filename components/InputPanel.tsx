@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { ExplorePayload } from '../lib/api';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -12,9 +11,6 @@ interface InputPanelProps {
   onSubmit: (data: ExplorePayload) => void;
   loading: boolean;
 }
-
-const CURL_PLACEHOLDER = `curl 'https://www.googleapis.com/customsearch/v1?q=Apple+Inc&key=...' \\
-  -H 'Accept: application/json'`;
 
 const JSON_PLACEHOLDER = `{
   "items": [
@@ -27,20 +23,15 @@ const JSON_PLACEHOLDER = `{
 }`;
 
 export function InputPanel({ onSubmit, loading }: InputPanelProps) {
-  const [tab, setTab] = useState<'curl' | 'json'>('curl');
-  const [curl, setCurl] = useState('');
   const [json, setJson] = useState('');
   const [query, setQuery] = useState('');
 
-
   function handleSubmit() {
     if (!query.trim()) return alert('Describe what you want to find');
-    if (tab === 'curl' && !curl.trim()) return alert('Paste a curl command');
-    if (tab === 'json' && !json.trim()) return alert('Paste a JSON response');
+    if (!json.trim()) return alert('Paste a JSON response');
 
     onSubmit({
-      curl: tab === 'curl' ? curl : undefined,
-      json: tab === 'json' ? json : undefined,
+      json,
       query,
     });
   }
@@ -62,32 +53,20 @@ export function InputPanel({ onSubmit, loading }: InputPanelProps) {
       <CardContent className="p-5 flex flex-col gap-4">
 
 
-        {/* ── Tabs ── */}
-        <Tabs value={tab} onValueChange={(v) => setTab(v as 'curl' | 'json')} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-bg3 border border-border p-1 rounded-lg">
-            <TabsTrigger value="curl" className="font-mono text-[11px] font-medium tracking-[0.05em] text-text data-[state=active]:bg-bg data-[state=active]:text-accent data-[state=active]:shadow-black/40">
-              $ curl
-            </TabsTrigger>
-            <TabsTrigger value="json" className="font-mono text-[11px] font-medium tracking-[0.05em] text-text data-[state=active]:bg-bg data-[state=active]:text-accent data-[state=active]:shadow-black/40">
-              {'{ } json'}
-            </TabsTrigger>
-          </TabsList>
-
-          <div className="mt-4">
-            <label className="block font-mono text-[10px] tracking-[0.12em] uppercase text-muted mb-1.5">
-              {tab === 'curl' ? 'curl command' : 'raw JSON response'}
-            </label>
-            <Textarea
-              rows={9}
-              className="w-full bg-bg3 border border-border rounded-lg px-3.5 py-3 font-mono text-[12px] text-text placeholder:text-muted focus-visible:ring-1 focus-visible:ring-accent/30 transition-colors resize-y leading-relaxed"
-              value={tab === 'curl' ? curl : json}
-              onChange={(e) => tab === 'curl' ? setCurl(e.target.value) : setJson(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder={tab === 'curl' ? CURL_PLACEHOLDER : JSON_PLACEHOLDER}
-              spellCheck={false}
-            />
-          </div>
-        </Tabs>
+        <div className="w-full">
+          <label className="block font-mono text-[10px] tracking-[0.12em] uppercase text-muted mb-1.5">
+            Raw JSON Response
+          </label>
+          <Textarea
+            rows={9}
+            className="w-full bg-bg3 border border-border rounded-lg px-3.5 py-3 font-mono text-[12px] text-text placeholder:text-muted focus-visible:ring-1 focus-visible:ring-accent/30 transition-colors resize-y leading-relaxed"
+            value={json}
+            onChange={(e) => setJson(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder={JSON_PLACEHOLDER}
+            spellCheck={false}
+          />
+        </div>
 
         {/* ── Query ── */}
         <div>

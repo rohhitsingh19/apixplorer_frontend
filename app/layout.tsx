@@ -8,7 +8,7 @@ const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 export const metadata: Metadata = {
   title: 'APIxplorer — Understand any API response instantly',
   description:
-    'Paste your curl command or raw JSON, describe what you want in plain English, and get the exact field path and code snippet.',
+    'Paste your raw JSON, describe what you want in plain English, and get the exact field path and code snippet.',
 };
 
 export default function RootLayout({

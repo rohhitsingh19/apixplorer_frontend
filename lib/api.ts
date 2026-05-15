@@ -6,10 +6,8 @@ const API_URL =
 // ─── Request payload ─────────────────────────────────────────────────────────
 
 export interface ExplorePayload {
-  /** Raw curl command string. Provide either curl OR json, not both. */
-  curl?: string;
   /** Raw JSON string of the API response. */
-  json?: string;
+  json: string;
   /** Plain-English description of what the user wants to find. */
   query: string;
 }

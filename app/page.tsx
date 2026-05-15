@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { InputPanel }              from '@/components/InputPanel';
-import { ResultPanel }             from '@/components/ResultPanel';
+import { InputPanel } from '@/components/InputPanel';
+import { ResultPanel } from '@/components/ResultPanel';
 import { exploreApi, ExplorePayload, ExploreResult } from '@/lib/api';
 
 export default function Home() {
-  const [result,  setResult]  = useState<ExploreResult | null>(null);
+  const [result, setResult] = useState<ExploreResult | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error,   setError]   = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(payload: ExplorePayload) {
     setLoading(true);
@@ -59,7 +59,7 @@ export default function Home() {
           </div>
 
           <div className="text-right font-mono text-[11px] text-muted leading-relaxed hidden sm:block">
-            paste curl → ask in plain english
+            paste json → ask in plain english
             <br />
             get the exact field + code snippet
           </div>
@@ -75,7 +75,7 @@ export default function Home() {
         <footer className="mt-8 pt-5 border-t border-border font-mono text-[11px] text-muted text-center leading-relaxed">
           Nothing is stored.{' '}
           <span className="text-muted2">
-            API keys, URLs, and JSON are processed in memory and gone when the
+            JSON are processed in memory and gone when the
             request ends.
           </span>
         </footer>
